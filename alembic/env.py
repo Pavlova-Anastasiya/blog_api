@@ -1,17 +1,14 @@
-import os
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from blog_api.database import Base
 import blog_api.models  # noqa: F401
+from blog_api.config import settings
+from blog_api.database import Base
 
 config = context.config
-
-database_url = os.getenv("DATABASE_URL")
-if database_url:
-    config.set_main_option("sqlalchemy.url", database_url)
+config.set_main_option("sqlalchemy.url", settings.database_url)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
